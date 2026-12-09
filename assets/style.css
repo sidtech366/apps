@@ -254,3 +254,7 @@ footer a { color: var(--accent); }
 .get-app .icon-btn { width: 34px; height: 34px; }
 .in-app .bottom-nav { padding-bottom: 8px; }
 .in-app footer { display: none; }
+.login-btn { display: inline-flex; align-items: center; gap: 4px; height: 36px; padding: 0 12px 0 8px; border-radius: 18px; border: 1px solid var(--line); color: var(--primary); font-weight: 500; font-size: 14px; flex-shrink: 0; }
+.login-btn .ms { font-size: 22px; }
+.login-btn:active { background: var(--surface-2); }
+@media (max-width: 380px) { .brand b { font-size: 18px; } .login-btn { padding: 0 10px 0 6px; } }

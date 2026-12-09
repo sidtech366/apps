@@ -413,6 +413,7 @@
   const ts = $('#topSearch');
   ts.addEventListener('keydown', e => { if (e.key === 'Enter') location.hash = '#/search?q=' + encodeURIComponent(ts.value); });
   ts.addEventListener('input', () => { if (ts.value.length > 1 && !location.hash.startsWith('#/search')) location.hash = '#/search?q=' + encodeURIComponent(ts.value); });
+  try { if (localStorage.getItem('sidapps_session')) $('#loginLbl').textContent = 'Admin'; } catch (e) { /* ignore */ }
   $('#shareStore').onclick = () => {
     const self = LOADED && findApp('sidapps');
     if (self) shareAppFile(self);
