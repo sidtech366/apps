@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T03:59:49.066Z",
+  "generatedAt": "2026-12-09T04:03:39.795Z",
   "apps": [
     {
       "id": "ab",
@@ -19,8 +19,9 @@
       "package": "com.sidtech.automationsuite",
       "minSdk": 24,
       "minAndroid": "7.0 and up",
+      "icon": "icons/ab.svg",
       "assetId": 849424332,
-      "inspected": 2
+      "inspected": 3
     },
     {
       "id": "jyotishi-astrovikass",
@@ -40,8 +41,9 @@
       "package": "com.astrovikass.app",
       "minSdk": 23,
       "minAndroid": "6.0 and up",
+      "icon": "icons/jyotishi-astrovikass.svg",
       "assetId": 835829552,
-      "inspected": 2
+      "inspected": 3
     },
     {
       "id": "jyotishi-astrovikassadmin",
@@ -61,8 +63,9 @@
       "package": "com.astrovikass.admin",
       "minSdk": 23,
       "minAndroid": "6.0 and up",
+      "icon": "icons/jyotishi-astrovikassadmin.svg",
       "assetId": 835829551,
-      "inspected": 2
+      "inspected": 3
     },
     {
       "id": "sidkid",
@@ -83,7 +86,7 @@
       "minAndroid": "7.0 and up",
       "icon": "icons/sidkid.png",
       "assetId": 849199508,
-      "inspected": 2
+      "inspected": 3
     },
     {
       "id": "sidpay",
@@ -103,8 +106,9 @@
       "package": "com.sidtech366.verifier",
       "minSdk": 26,
       "minAndroid": "8.0 and up",
+      "icon": "icons/sidpay.svg",
       "assetId": 785434422,
-      "inspected": 2
+      "inspected": 3
     }
   ]
 }
