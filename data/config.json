@@ -21,8 +21,8 @@
   },
   "admin": {
     "user": "admin",
-    "salt": "de482776ad36c626dc2395d4",
-    "passHash": "816b22479dd65a0da10f14f13dfd5c201ffafddd313c3afc713ae0a376610338"
+    "salt": "966d5efb909e0b3189d44986",
+    "passHash": "8b861f2deb22c19f1356caa15a40943d5f0c7867e237235dc98f19cf22676950"
   },
   "apps": {
     "sidkid": {
