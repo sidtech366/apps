@@ -8,13 +8,38 @@
     "website": "https://sidtech366.vercel.app",
     "autoShowNew": true,
     "scanOtherRepos": true,
-    "categories": ["Education", "Business", "Astrology", "Tools", "Finance", "Shopping", "Entertainment", "Other"]
+    "categories": [
+      "Education",
+      "Business",
+      "Astrology",
+      "Tools",
+      "Finance",
+      "Shopping",
+      "Entertainment",
+      "Other"
+    ]
   },
   "admin": {
     "user": "admin",
     "salt": "de482776ad36c626dc2395d4",
     "passHash": "816b22479dd65a0da10f14f13dfd5c201ffafddd313c3afc713ae0a376610338"
   },
-  "apps": {},
+  "apps": {
+    "sidkid": {
+      "category": "Education"
+    },
+    "jyotishi-astrovikass": {
+      "category": "Astrology"
+    },
+    "jyotishi-astrovikassadmin": {
+      "category": "Astrology"
+    },
+    "ab": {
+      "category": "Tools"
+    },
+    "sidpay": {
+      "category": "Finance"
+    }
+  },
   "external": []
 }

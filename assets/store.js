@@ -16,6 +16,12 @@
     utilities: 'construction', video: 'smart_display', books: 'menu_book', sports: 'sports_cricket'
   };
   const catIcon = c => CAT_ICONS[String(c || '').toLowerCase()] || 'apps';
+  const md = t => esc(t)
+    .replace(/^#{1,6}\s*/gm, '')
+    .replace(/^\s*[-*]\s+/gm, '• ')
+    .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener" style="color:var(--accent)">$1</a>');
 
   /* ---------------- data ---------------- */
   async function load() {
@@ -243,10 +249,10 @@
       <div class="block">
         <div class="block-h"><h2>About this app</h2></div>
         ${a.short ? `<p style="color:var(--text);margin-bottom:8px">${esc(a.short)}</p>` : ''}
-        ${desc && desc !== a.short ? `<div class="txt clamp" id="descTxt">${esc(desc)}</div><a class="more-link" href="javascript:void 0" id="moreDesc">और पढ़ें</a>` : (!a.short ? `<p>${esc(a.name)} – ${esc(a.developer)} का Android ऐप।</p>` : '')}
+        ${desc && desc !== a.short ? `<div class="txt clamp" id="descTxt">${md(desc)}</div><a class="more-link" href="javascript:void 0" id="moreDesc">और पढ़ें</a>` : (!a.short ? `<p>${esc(a.name)} – ${esc(a.developer)} का Android ऐप।</p>` : '')}
         <div class="tagline"><a class="chip" href="#/category/${encodeURIComponent(a.category)}"><span class="ms">${catIcon(a.category)}</span>${esc(a.category)}</a></div>
       </div>
-      ${a.whatsNew ? `<div class="block"><div class="block-h"><h2>What's new</h2></div><div class="txt clamp" id="newTxt">${esc(a.whatsNew)}</div></div>` : ''}
+      ${a.whatsNew ? `<div class="block"><div class="block-h"><h2>What's new</h2></div><div class="txt clamp" id="newTxt">${md(a.whatsNew)}</div></div>` : ''}
       <div class="safety"><span class="ms fill">verified_user</span><div><b style="color:var(--text)">${esc(a.developer)}</b> द्वारा प्रकाशित। ${a.source === 'github' ? 'GitHub release से सीधे डाउनलोड।' : 'डेवलपर के लिंक से डाउनलोड।'}</div></div>
       <div class="block"><div class="block-h"><h2>App info</h2></div>
         <div class="info-table">${info.map(([k, v]) => `<div><b>${k}</b><span>${v}</span></div>`).join('')}</div>
