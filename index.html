@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sid Apps – SidTech App Store</title>
+  <meta name="description" content="Sid Apps – SidTech 366 के सभी Android ऐप्स यहाँ से डाउनलोड करें।">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#131314" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta property="og:title" content="Sid Apps">
+  <meta property="og:description" content="SidTech के सभी ऐप्स एक जगह">
+  <meta property="og:image" content="assets/icon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Roboto:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..500,0..1,0&display=block">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <a class="brand" href="#/">
+      <img src="assets/logo.svg" alt="">
+      <b><span id="brandName">Sid</span> Apps</b>
+    </a>
+    <label class="search-pill">
+      <span class="ms">search</span>
+      <input id="topSearch" type="search" placeholder="Search for apps" autocomplete="off">
+    </label>
+    <div class="spacer"></div>
+    <a class="icon-btn search-mini" href="#/search" aria-label="Search"><span class="ms">search</span></a>
+    <button class="icon-btn" id="shareStore" aria-label="Share"><span class="ms">share</span></button>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <a class="tab" data-tab="home" href="#/">For you</a>
+    <a class="tab" data-tab="top" href="#/top">Top charts</a>
+    <a class="tab" data-tab="new" href="#/new">New</a>
+    <a class="tab" data-tab="categories" href="#/categories">Categories</a>
+  </nav>
+
+  <main id="view"></main>
+
+  <nav class="bottom-nav" id="bottomNav">
+    <a data-tab="home" href="#/"><span class="pill"><span class="ms">apps</span></span>Apps</a>
+    <a data-tab="top" href="#/top"><span class="pill"><span class="ms">leaderboard</span></span>Top</a>
+    <a data-tab="categories" href="#/categories"><span class="pill"><span class="ms">category</span></span>Categories</a>
+    <a data-tab="search" href="#/search"><span class="pill"><span class="ms">search</span></span>Search</a>
+  </nav>
+
+  <div class="snack" id="snack"></div>
+
+  <script src="assets/core.js"></script>
+  <script src="assets/store.js"></script>
+</body>
+</html>
