@@ -98,7 +98,9 @@
       snack('सेव हो गया ✓ स्टोर पर 1–2 मिनट में दिखेगा', 4500);
       return true;
     } catch (e) {
-      snack('सेव नहीं हुआ: ' + e.message, 6000);
+      if (e.status === 403 || e.status === 404) {
+        snack('सेव नहीं हुआ: Token में "Contents: Read and write" की अनुमति नहीं है। GitHub पर token edit करके ये अनुमति दें।', 9000);
+      } else snack('सेव नहीं हुआ: ' + e.message, 6000);
       return false;
     }
   }
@@ -536,7 +538,7 @@
       setTimeout(showRunStatus, 4000);
       pollRefresh();
     } catch (e) {
-      snack('स्कैन शुरू नहीं हुआ: ' + e.message + ' (Token में Actions permission चाहिए)', 6000);
+      snack(e.status === 403 ? 'स्कैन शुरू नहीं हुआ: Token में "Actions: Read and write" की अनुमति दें' : 'स्कैन शुरू नहीं हुआ: ' + e.message, 8000);
     }
   }
 
