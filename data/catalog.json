@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T04:41:04.296Z",
+  "generatedAt": "2026-12-09T04:51:12.742Z",
   "apps": [
     {
       "id": "ab",
@@ -33,7 +33,7 @@
       "tag": "app-v1.11",
       "fileName": "AstroVikass.apk",
       "size": 692915,
-      "downloads": 27,
+      "downloads": 28,
       "downloadUrl": "https://github.com/sidtech366/jyotishi/releases/download/app-v1.11/AstroVikass.apk",
       "releaseUrl": "https://github.com/sidtech366/jyotishi/releases/tag/app-v1.11",
       "updatedAt": "2026-12-05T08:08:05Z",
@@ -65,6 +65,28 @@
       "minAndroid": "6.0 and up",
       "icon": "icons/jyotishi-astrovikassadmin.svg",
       "assetId": 835829551,
+      "inspected": 3
+    },
+    {
+      "id": "sidapps",
+      "name": "Sid Apps",
+      "apkLabel": "Sid Apps",
+      "repo": "sidtech366/apps",
+      "version": "1.0.3",
+      "apkVersion": "1.0.3",
+      "tag": "sidapps-v1.0.3",
+      "fileName": "SidApps.apk",
+      "size": 474419,
+      "downloads": 0,
+      "downloadUrl": "https://github.com/sidtech366/apps/releases/download/sidapps-v1.0.3/SidApps.apk",
+      "releaseUrl": "https://github.com/sidtech366/apps/releases/tag/sidapps-v1.0.3",
+      "updatedAt": "2026-12-09T04:50:58Z",
+      "whatsNew": "Sid Apps — SidTech के सभी ऐप्स एक जगह।\n- एक टैप में ऐप डाउनलोड और इंस्टॉल\n- इंस्टॉल हो चुके ऐप के लिए \"Open\" और नए version के लिए \"Update\" बटन\n- नीचे खींचकर (pull) रिफ्रेश",
+      "package": "com.sidtech366.sidapps",
+      "minSdk": 21,
+      "minAndroid": "5.0 and up",
+      "icon": "icons/sidapps.svg",
+      "assetId": 853771954,
       "inspected": 3
     },
     {
