@@ -32,13 +32,16 @@
       "category": "Astrology"
     },
     "jyotishi-astrovikassadmin": {
-      "category": "Astrology"
+      "category": "Astrology",
+      "visible": false
     },
     "ab": {
-      "category": "Tools"
+      "category": "Tools",
+      "visible": false
     },
     "sidpay": {
-      "category": "Finance"
+      "category": "Finance",
+      "visible": false
     },
     "sidapps": {
       "category": "Tools",
