@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T07:07:31.251Z",
+  "generatedAt": "2026-12-09T17:50:12.986Z",
   "apps": [
     {
       "id": "ab",
@@ -94,20 +94,20 @@
       "name": "SidKid",
       "apkLabel": "SidKid",
       "repo": "sidtech366/sidkid",
-      "version": "1.2.0",
-      "apkVersion": "1.2.0",
-      "tag": "v1.2.0-3",
+      "version": "1.4.0",
+      "apkVersion": "1.4.0",
+      "tag": "v1.4.0-5",
       "fileName": "sidkid.apk",
-      "size": 19903122,
-      "downloads": 21,
-      "downloadUrl": "https://github.com/sidtech366/sidkid/releases/download/v1.2.0-3/sidkid.apk",
-      "releaseUrl": "https://github.com/sidtech366/sidkid/releases/tag/v1.2.0-3",
-      "updatedAt": "2026-12-09T06:47:32Z",
+      "size": 20231406,
+      "downloads": 28,
+      "downloadUrl": "https://github.com/sidtech366/sidkid/releases/download/v1.4.0-5/sidkid.apk",
+      "releaseUrl": "https://github.com/sidtech366/sidkid/releases/tag/v1.4.0-5",
+      "updatedAt": "2026-12-09T08:03:30Z",
       "package": "com.sidtech366.sidkid",
       "minSdk": 24,
       "minAndroid": "7.0 and up",
       "icon": "icons/sidkid.png",
-      "assetId": 854126197,
+      "assetId": 854375943,
       "inspected": 3
     },
     {
