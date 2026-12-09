@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T03:58:32.587Z",
+  "generatedAt": "2026-12-09T03:59:49.066Z",
   "apps": [
     {
       "id": "ab",
@@ -20,7 +20,7 @@
       "minSdk": 24,
       "minAndroid": "7.0 and up",
       "assetId": 849424332,
-      "inspected": true
+      "inspected": 2
     },
     {
       "id": "jyotishi-astrovikass",
@@ -41,7 +41,7 @@
       "minSdk": 23,
       "minAndroid": "6.0 and up",
       "assetId": 835829552,
-      "inspected": true
+      "inspected": 2
     },
     {
       "id": "jyotishi-astrovikassadmin",
@@ -62,10 +62,10 @@
       "minSdk": 23,
       "minAndroid": "6.0 and up",
       "assetId": 835829551,
-      "inspected": true
+      "inspected": 2
     },
     {
-      "id": "sidkid-sidkid",
+      "id": "sidkid",
       "name": "SidKid",
       "apkLabel": "SidKid",
       "repo": "sidtech366/sidkid",
@@ -74,37 +74,16 @@
       "tag": "v1.1.0-2",
       "fileName": "sidkid.apk",
       "size": 19903122,
-      "downloads": 10,
+      "downloads": 12,
       "downloadUrl": "https://github.com/sidtech366/sidkid/releases/download/v1.1.0-2/sidkid.apk",
       "releaseUrl": "https://github.com/sidtech366/sidkid/releases/tag/v1.1.0-2",
       "updatedAt": "2026-12-08T06:59:49Z",
       "package": "com.sidtech366.sidkid",
       "minSdk": 24,
       "minAndroid": "7.0 and up",
-      "icon": "icons/sidkid-sidkid.png",
+      "icon": "icons/sidkid.png",
       "assetId": 849199508,
-      "inspected": true
-    },
-    {
-      "id": "sidkid-sidkid-armv7",
-      "name": "SidKid",
-      "apkLabel": "SidKid",
-      "repo": "sidtech366/sidkid",
-      "version": "1.1.0",
-      "apkVersion": "1.1.0",
-      "tag": "v1.1.0-2",
-      "fileName": "sidkid-armv7.apk",
-      "size": 17359246,
-      "downloads": 2,
-      "downloadUrl": "https://github.com/sidtech366/sidkid/releases/download/v1.1.0-2/sidkid-armv7.apk",
-      "releaseUrl": "https://github.com/sidtech366/sidkid/releases/tag/v1.1.0-2",
-      "updatedAt": "2026-12-08T06:59:49Z",
-      "package": "com.sidtech366.sidkid",
-      "minSdk": 24,
-      "minAndroid": "7.0 and up",
-      "icon": "icons/sidkid-sidkid-armv7.png",
-      "assetId": 849199511,
-      "inspected": true
+      "inspected": 2
     },
     {
       "id": "sidpay",
@@ -125,7 +104,7 @@
       "minSdk": 26,
       "minAndroid": "8.0 and up",
       "assetId": 785434422,
-      "inspected": true
+      "inspected": 2
     }
   ]
 }
