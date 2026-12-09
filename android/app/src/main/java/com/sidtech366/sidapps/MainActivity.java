@@ -5,10 +5,12 @@ import android.app.Activity;
 import android.app.DownloadManager;
 import android.content.ActivityNotFoundException;
 import android.content.BroadcastReceiver;
+import android.content.ClipData;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.SharedPreferences;
+import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.content.res.Configuration;
@@ -36,7 +38,19 @@ import android.widget.FrameLayout;
 import android.widget.ProgressBar;
 import android.widget.Toast;
 
+import androidx.core.content.FileProvider;
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
+
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -54,6 +68,8 @@ public class MainActivity extends Activity {
     private SharedPreferences prefs;
     private long pendingInstall = -1;
     private boolean firstLoadDone = false;
+    private volatile boolean sharing = false;
+    private final ExecutorService io = Executors.newSingleThreadExecutor();
 
     private final BroadcastReceiver downloadDone = new BroadcastReceiver() {
         @Override
@@ -316,6 +332,115 @@ public class MainActivity extends Activity {
         }
     }
 
+    /* ---------------- share APK file ---------------- */
+
+    private void shareApk(String pkg, String url, String name) {
+        if (sharing) { toast("पिछला शेयर तैयार हो रहा है…"); return; }
+        sharing = true;
+        final String label = (name == null || name.trim().isEmpty()) ? "App" : name.trim();
+        final String ua = web.getSettings().getUserAgentString();
+        toast(label + " शेयर के लिए तैयार हो रहा है…");
+        io.execute(() -> {
+            try {
+                File dir = new File(getCacheDir(), "share");
+                if (!dir.exists() && !dir.mkdirs()) throw new IOException("cache");
+                File[] old = dir.listFiles();
+                if (old != null) for (File f : old) //noinspection ResultOfMethodCallIgnored
+                    f.delete();
+                String base = safeName(label).replaceAll("\\s+", "").replaceAll("(?i)\\.apk$", "");
+                if (base.isEmpty()) base = "App";
+                File out = null;
+                if (pkg != null && !pkg.isEmpty()) {
+                    try {
+                        ApplicationInfo ai = getPackageManager().getApplicationInfo(pkg, 0);
+                        boolean split = Build.VERSION.SDK_INT >= 21 && ai.splitSourceDirs != null && ai.splitSourceDirs.length > 0;
+                        if (!split && ai.sourceDir != null) {
+                            String v = installedVersion(pkg);
+                            out = new File(dir, base + (v.isEmpty() || v.equals("installed") ? "" : "-" + v.replaceAll("[^\\w.]", "")) + ".apk");
+                            File src = new File(ai.sourceDir);
+                            try (InputStream in = new FileInputStream(src)) { copy(in, out, src.length()); }
+                        }
+                    } catch (PackageManager.NameNotFoundException ignored) { }
+                }
+                if (out == null) {
+                    if (url == null || url.isEmpty()) throw new IOException("डाउनलोड लिंक नहीं है");
+                    out = new File(dir, base + ".apk");
+                    HttpURLConnection c = open(url, ua);
+                    try (InputStream in = c.getInputStream()) { copy(in, out, c.getContentLength()); }
+                    finally { c.disconnect(); }
+                }
+                final File file = out;
+                runOnUiThread(() -> sendApk(file, label));
+            } catch (Exception e) {
+                toast("शेयर नहीं हो सका: " + e.getMessage());
+            } finally {
+                sharing = false;
+                runOnUiThread(() -> progress.setVisibility(View.GONE));
+            }
+        });
+    }
+
+    /* follows redirects across hosts (github → objects.githubusercontent.com) */
+    private HttpURLConnection open(String url, String ua) throws IOException {
+        String u = url;
+        for (int i = 0; i < 8; i++) {
+            HttpURLConnection c = (HttpURLConnection) new URL(u).openConnection();
+            c.setInstanceFollowRedirects(false);
+            c.setConnectTimeout(20000);
+            c.setReadTimeout(30000);
+            c.setRequestProperty("User-Agent", ua);
+            int code = c.getResponseCode();
+            if (code >= 300 && code < 400) {
+                String loc = c.getHeaderField("Location");
+                c.disconnect();
+                if (loc == null) throw new IOException("redirect");
+                u = new URL(new URL(u), loc).toString();
+                continue;
+            }
+            if (code >= 400) { c.disconnect(); throw new IOException("HTTP " + code); }
+            return c;
+        }
+        throw new IOException("too many redirects");
+    }
+
+    private void copy(InputStream in, File out, long total) throws IOException {
+        byte[] buf = new byte[64 * 1024];
+        long done = 0;
+        int lastPct = -1;
+        try (OutputStream os = new FileOutputStream(out)) {
+            int n;
+            while ((n = in.read(buf)) > 0) {
+                os.write(buf, 0, n);
+                done += n;
+                if (total > 0) {
+                    int pct = (int) (done * 100 / total);
+                    if (pct != lastPct) {
+                        lastPct = pct;
+                        runOnUiThread(() -> { progress.setVisibility(View.VISIBLE); progress.setProgress(pct); });
+                    }
+                }
+            }
+        }
+    }
+
+    private void sendApk(File file, String label) {
+        try {
+            Uri uri = FileProvider.getUriForFile(this, getPackageName() + ".files", file);
+            Intent i = new Intent(Intent.ACTION_SEND);
+            i.setType(APK_MIME);
+            i.putExtra(Intent.EXTRA_STREAM, uri);
+            i.putExtra(Intent.EXTRA_SUBJECT, label);
+            i.putExtra(Intent.EXTRA_TEXT, label + " ऐप (Sid Apps से)\nऔर ऐप्स: " + STORE_URL);
+            i.setClipData(ClipData.newRawUri(label, uri));
+            i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            Intent chooser = Intent.createChooser(i, label + " शेयर करें");
+            chooser.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            startActivity(chooser);
+        } catch (Exception e) {
+            toast("शेयर नहीं हो सका: " + e.getMessage());
+        }
+    }
+
     /* ---------------- helpers ---------------- */
 
     private String installedVersion(String pkg) {
@@ -392,6 +517,11 @@ public class MainActivity extends Activity {
             i.putExtra(Intent.EXTRA_SUBJECT, title);
             i.putExtra(Intent.EXTRA_TEXT, title + "\n" + url);
             runOnUiThread(() -> startActivity(Intent.createChooser(i, "Share")));
+        }
+
+        @JavascriptInterface
+        public void shareApk(String pkg, String url, String name) {
+            runOnUiThread(() -> MainActivity.this.shareApk(pkg, url, name));
         }
 
         @JavascriptInterface

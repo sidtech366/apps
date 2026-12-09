@@ -341,7 +341,11 @@
     const hg = $('#hideGetApp');
     if (hg) hg.onclick = () => { sessionStorage.setItem('hideGetApp', '1'); hg.parentElement.remove(); };
     const sh = $('#shareApp');
-    if (sh) sh.onclick = () => share(document.title, location.href);
+    if (sh) sh.onclick = () => {
+      const id = decodeURIComponent(location.hash.replace(/^#\/app\//, ''));
+      const a = findApp(id);
+      if (a) shareAppFile(a); else share(document.title, location.href);
+    };
   }
 
   /* quick-install buttons inside cards/rows */
@@ -384,6 +388,19 @@
     clearTimeout(snackT); snackT = setTimeout(() => s.classList.remove('show'), 2800);
   }
 
+  /* share the app itself: APK file inside the Android app, download link in a browser */
+  function shareAppFile(a) {
+    if (AND && typeof AND.shareApk === 'function') {
+      AND.shareApk(a.package || '', a.downloadUrl || '', a.name);
+      return;
+    }
+    if (AND) { AND.share(a.name + ' ऐप डाउनलोड करें', a.downloadUrl || location.href); return; }
+    const page = location.origin + location.pathname + '#/app/' + encodeURIComponent(a.id);
+    const text = `${a.name} ऐप डाउनलोड करें:\n${a.downloadUrl || page}\n\nऔर ऐप्स: ${location.origin + location.pathname}`;
+    if (navigator.share) { navigator.share({ title: a.name, text }).catch(() => {}); return; }
+    navigator.clipboard.writeText(text).then(() => snack('डाउनलोड लिंक कॉपी हो गया'), () => {});
+  }
+
   async function share(title, url) {
     if (AND) { AND.share(title, url); return; }
     try {
@@ -396,7 +413,11 @@
   const ts = $('#topSearch');
   ts.addEventListener('keydown', e => { if (e.key === 'Enter') location.hash = '#/search?q=' + encodeURIComponent(ts.value); });
   ts.addEventListener('input', () => { if (ts.value.length > 1 && !location.hash.startsWith('#/search')) location.hash = '#/search?q=' + encodeURIComponent(ts.value); });
-  $('#shareStore').onclick = () => share(CONFIG ? CONFIG.store.name : 'Sid Apps', location.origin + location.pathname);
+  $('#shareStore').onclick = () => {
+    const self = LOADED && findApp('sidapps');
+    if (self) shareAppFile(self);
+    else share(CONFIG ? CONFIG.store.name : 'Sid Apps', location.origin + location.pathname);
+  };
   addEventListener('scroll', () => $('#topbar').classList.toggle('scrolled', scrollY > 4), { passive: true });
   addEventListener('hashchange', route);
   window.sidRefresh = () => {
