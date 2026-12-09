@@ -3,9 +3,6 @@
     "name": "Sid Apps",
     "tagline": "SidTech के सभी ऐप्स एक जगह",
     "developer": "SidTech 366",
-    "phone": "7069492135",
-    "email": "sidtech366@gmail.com",
-    "website": "https://sidtech366.vercel.app",
     "autoShowNew": true,
     "scanOtherRepos": true,
     "categories": [
@@ -17,7 +14,10 @@
       "Shopping",
       "Entertainment",
       "Other"
-    ]
+    ],
+    "phone": "7069492135",
+    "email": "sidtech366@gmail.com",
+    "website": "https://sidtech366.vercel.app"
   },
   "admin": {
     "user": "admin",
