@@ -1,0 +1,65 @@
+name: Build Sid Apps Android app
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'android/**'
+      - '.github/workflows/build-sidapps.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: build-sidapps
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+
+      - name: Check signing secret
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.SIDAPPS_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_PASSWORD" ]; then
+            echo "::error::Repo Settings → Secrets and variables → Actions में SIDAPPS_KEYSTORE_PASSWORD secret जोड़ें"
+            exit 1
+          fi
+
+      - name: Build signed APK
+        working-directory: android
+        env:
+          VERSION_CODE: ${{ github.run_number }}
+          VERSION_NAME: 1.0.${{ github.run_number }}
+          KEYSTORE_PASSWORD: ${{ secrets.SIDAPPS_KEYSTORE_PASSWORD }}
+        run: gradle --no-daemon assembleRelease
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VER="1.0.${{ github.run_number }}"
+          cp android/app/build/outputs/apk/release/app-release.apk SidApps.apk
+          gh release create "sidapps-v$VER" SidApps.apk \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "Sid Apps $VER" \
+            --notes-file android/RELEASE_NOTES.md
+
+      - name: Add to the store now
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run sync-apps.yml --repo "$GITHUB_REPOSITORY" --ref main

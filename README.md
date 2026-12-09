@@ -30,3 +30,9 @@ Play Store जैसा ऐप स्टोर, जो पूरी तरह Gi
 | `data/config.json` | एडमिन की सेटिंग (कौन सा ऐप दिखे/छुपे, लिंक वाले ऐप) |
 | `data/catalog.json`, `icons/` | GitHub से अपने-आप बनते हैं — हाथ से न बदलें |
 | `scripts/sync.mjs`, `.github/workflows/sync-apps.yml` | APK स्कैन + स्टोर deploy |
+
+## Sid Apps Android ऐप
+
+`android/` फ़ोल्डर में स्टोर का Android ऐप है (पैकेज `com.sidtech366.sidapps`)।
+`android/` में बदलाव push होते ही GitHub Actions नया APK बनाकर Release (`sidapps-v1.0.N`) में डालता है, और वो अपने-आप स्टोर में आ जाता है।
+Signing का password repo secret `SIDAPPS_KEYSTORE_PASSWORD` में रहता है (कोड में नहीं)।

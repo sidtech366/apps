@@ -6,6 +6,19 @@
   const view = $('#view');
 
   let CONFIG = null, APPS = [], LOADED = false;
+  const AND = (window.SidAndroid && typeof window.SidAndroid.isApp === 'function') ? window.SidAndroid : null;
+  if (AND) document.documentElement.classList.add('in-app');
+
+  /* install state inside the Android app: install | update | open */
+  function appState(a) {
+    if (!AND || !a.package) return 'install';
+    let v = '';
+    try { v = AND.installedVersion(a.package) || ''; } catch (e) { v = ''; }
+    if (!v) return 'install';
+    const want = String(a.apkVersion || a.version || '').replace(/^v/i, '');
+    return want && v !== 'installed' && v !== want ? 'update' : 'open';
+  }
+  const LABEL = { install: 'Install', update: 'Update', open: 'Open' };
 
   const CAT_ICONS = {
     education: 'school', business: 'business_center', astrology: 'auto_awesome', tools: 'build',
@@ -75,7 +88,7 @@
         <div class="sub">${esc(a.developer || '')}</div>
         <div class="sub2">${subLine(a)}${a.downloads ? ` <span class="dot"></span> <span class="ms" style="font-size:14px">download</span>${SID.fmtNum(a.downloads)}` : ''}</div>
       </div>
-      ${withBtn ? `<span class="btn-get" data-dl="${esc(a.id)}">Install</span>` : ''}
+      ${withBtn ? (() => { const st = appState(a); return `<span class="btn-get ${st}" data-dl="${esc(a.id)}">${LABEL[st]}</span>`; })() : ''}
     </a>`;
   }
 
@@ -98,7 +111,7 @@
       <div class="row">
         ${SID.iconHTML(a, 'ic ic-sm')}
         <div style="min-width:0"><h3>${esc(a.name)}</h3><p>${esc(a.short || a.category || '')}</p></div>
-        <span class="get" data-dl="${esc(a.id)}">Install</span>
+        <span class="get" data-dl="${esc(a.id)}">${LABEL[appState(a)]}</span>
       </div>
     </a>`;
   }
@@ -117,6 +130,11 @@
     if (!featured.length) featured = [...APPS].sort(byUpdated).slice(0, 4);
     const cats = categories();
     let html = '';
+    const self = findApp('sidapps');
+    if (!AND && self && /Android/i.test(navigator.userAgent) && !sessionStorage.getItem('hideGetApp')) {
+      html += `<div class="get-app">${SID.iconHTML(self, 'ic ic-sm')}<div class="meta"><b>${esc(self.name)} ऐप</b><span>ऐप से एक टैप में इंस्टॉल और अपडेट</span></div>
+        <button class="btn-get" data-dl="sidapps">Install</button><button class="icon-btn" id="hideGetApp" aria-label="Close"><span class="ms">close</span></button></div>`;
+    }
     html += `<div class="chips">${cats.map(([c]) => `<a class="chip" href="#/category/${encodeURIComponent(c)}"><span class="ms">${catIcon(c)}</span>${esc(c)}</a>`).join('')}</div>`;
     html += `<div class="carousel">${featured.map(featureCard).join('')}</div>`;
     html += section('Recommended for you', `<div class="hscroll">${ordered.slice(0, 15).map(card).join('')}</div>`, '#/top');
@@ -239,12 +257,10 @@
         </div>
       </div>
       <div class="stats">${stats.join('')}</div>
-      <div class="install-row">
-        ${a.downloadUrl ? `<a class="btn-install" href="${esc(a.downloadUrl)}" data-install="${esc(a.id)}" rel="noopener"><span class="ms">download</span>Install</a>`
-                        : `<span class="btn-install disabled">Coming soon</span>`}
+      <div class="install-row">${installButtons(a)}
         <button class="btn-round" id="shareApp" aria-label="Share"><span class="ms">share</span></button>
       </div>
-      <div class="install-note"><span class="ms">info</span><span>APK डाउनलोड होगा। खोलते समय "Install unknown apps" की अनुमति दें।</span></div>
+      ${appState(a) === 'install' ? `<div class="install-note"><span class="ms">info</span><span>${AND ? 'डाउनलोड पूरा होते ही इंस्टॉल अपने-आप खुलेगा।' : 'APK डाउनलोड होगा। खोलते समय "Install unknown apps" की अनुमति दें।'}</span></div>` : ''}
       ${a.screenshots.length ? `<div class="shots">${a.screenshots.map(u => `<img src="${esc(u)}" alt="" loading="lazy" data-zoom>`).join('')}</div>` : ''}
       <div class="block">
         <div class="block-h"><h2>About this app</h2></div>
@@ -265,6 +281,17 @@
         </div></div>` : ''}
       ${similar.length ? section('Similar apps', `<div class="hscroll">${similar.map(card).join('')}</div>`) : ''}
     </div>`;
+  }
+
+  function installButtons(a) {
+    if (!a.downloadUrl && appState(a) !== 'open') return `<span class="btn-install disabled">Coming soon</span>`;
+    const st = appState(a);
+    if (AND) {
+      if (st === 'install') return `<button class="btn-install" data-dl="${esc(a.id)}"><span class="ms">download</span>Install</button>`;
+      const uninstall = a.package === 'com.sidtech366.sidapps' ? '' : `<button class="btn-install outline" data-uninstall="${esc(a.package)}">Uninstall</button>`;
+      return uninstall + `<button class="btn-install" data-dl="${esc(a.id)}">${LABEL[st]}</button>`;
+    }
+    return `<a class="btn-install" href="${esc(a.downloadUrl)}" data-install="${esc(a.id)}" rel="noopener"><span class="ms">download</span>Install</a>`;
   }
 
   function renderSkeleton() {
@@ -311,6 +338,8 @@
     };
     const nt = $('#newTxt');
     if (nt) nt.onclick = () => nt.classList.toggle('clamp');
+    const hg = $('#hideGetApp');
+    if (hg) hg.onclick = () => { sessionStorage.setItem('hideGetApp', '1'); hg.parentElement.remove(); };
     const sh = $('#shareApp');
     if (sh) sh.onclick = () => share(document.title, location.href);
   }
@@ -321,9 +350,13 @@
     if (dl) {
       e.preventDefault(); e.stopPropagation();
       const a = findApp(dl.dataset.dl);
-      if (a && a.downloadUrl) { startDownload(a); } else location.hash = '#/app/' + encodeURIComponent(dl.dataset.dl);
+      if (!a) return;
+      if (appState(a) === 'open') { try { AND.open(a.package); } catch (err) { /* ignore */ } return; }
+      if (a.downloadUrl) { startDownload(a); } else location.hash = '#/app/' + encodeURIComponent(dl.dataset.dl);
       return;
     }
+    const un = e.target.closest('[data-uninstall]');
+    if (un && AND) { AND.uninstall(un.dataset.uninstall); return; }
     const ins = e.target.closest('[data-install]');
     if (ins) { snack('डाउनलोड शुरू हो रहा है…'); }
     const z = e.target.closest('[data-zoom]');
@@ -337,6 +370,7 @@
   });
 
   function startDownload(a) {
+    if (AND) { AND.download(a.downloadUrl, a.name); return; }
     snack(`${a.name} डाउनलोड हो रहा है…`);
     const link = document.createElement('a');
     link.href = a.downloadUrl; link.rel = 'noopener';
@@ -351,6 +385,7 @@
   }
 
   async function share(title, url) {
+    if (AND) { AND.share(title, url); return; }
     try {
       if (navigator.share) { await navigator.share({ title, url }); return; }
       await navigator.clipboard.writeText(url); snack('लिंक कॉपी हो गया');
@@ -364,5 +399,9 @@
   $('#shareStore').onclick = () => share(CONFIG ? CONFIG.store.name : 'Sid Apps', location.origin + location.pathname);
   addEventListener('scroll', () => $('#topbar').classList.toggle('scrolled', scrollY > 4), { passive: true });
   addEventListener('hashchange', route);
+  window.sidRefresh = () => {
+    if (!LOADED || document.activeElement && document.activeElement.id === 'bigSearch') return;
+    const y = scrollY; route(); scrollTo(0, y);
+  };
   load();
 })();
