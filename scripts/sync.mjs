@@ -10,6 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import { execFileSync } from 'node:child_process';
+import { renderXmlIcon } from './vector-icon.mjs';
 
 const REPO = process.env.GITHUB_REPOSITORY || 'sidtech366/apps';
 const [OWNER, NAME] = REPO.split('/');
@@ -50,7 +51,7 @@ const slug = s => String(s || '').toLowerCase().normalize('NFKD').replace(/[^a-z
 const NOISE = new Set(['release', 'debug', 'signed', 'unsigned', 'universal', 'arm', 'arm64', 'armv7', 'armv7a', 'armv8', 'armv8a', 'arm64v8a', 'v8a', 'armeabi', 'armeabiv7a', 'v7a', 'x86', 'x8664', '64', 'aligned', 'prod', 'production', 'final', 'latest', 'apk']);
 const GENERIC = new Set(['', 'app', 'android', 'build', 'output', 'main', 'mobile']);
 const ARCH = /(arm64|armeabi|armv\d|x86)/i;
-const INSPECT_VERSION = 2;
+const INSPECT_VERSION = 3;
 
 function keyFromFile(file) {
   let b = file.replace(/\.apk$/i, '');
@@ -145,6 +146,13 @@ function guessIcon(entries, baseName) {
   return null;
 }
 
+function saveIcon(id, ext, buf) {
+  const dir = path.join(ROOT, 'icons');
+  fs.mkdirSync(dir, { recursive: true });
+  for (const old of fs.readdirSync(dir)) if (old.startsWith(id + '.')) fs.unlinkSync(path.join(dir, old));
+  fs.writeFileSync(path.join(dir, id + ext), buf);
+}
+
 async function inspectApk(url, id) {
   const tmp = path.join(os.tmpdir(), `sid-${id}-${Date.now()}.apk`);
   try {
@@ -168,20 +176,28 @@ async function inspectApk(url, id) {
       info._icons = icons.map(m => m[1] + '=' + m[2]);
       const png = icons.find(m => /\.(png|webp)$/i.test(m[2]));
       if (png && entries.includes(png[2])) iconEntry = png[2];
-      else if (icons.length) iconEntry = guessIcon(entries, path.basename(icons[0][2]).replace(/\.\w+$/, ''));
+      else if (icons.length && /\.xml$/i.test(icons[0][2])) {
+        try {
+          const svg = renderXmlIcon(AAPT, tmp, icons[0][2], m => console.log(m));
+          if (svg) {
+            saveIcon(id, '.svg', Buffer.from(svg));
+            info.icon = `icons/${id}.svg`;
+            console.log('  vector icon rendered for', id);
+          }
+        } catch (e) { console.log('  vector icon failed:', e.message); }
+      }
+      if (!iconEntry && !info.icon && icons.length) iconEntry = guessIcon(entries, path.basename(icons[0][2]).replace(/\.\w+$/, ''));
     }
-    if (!iconEntry) iconEntry = guessIcon(entries);
-    if (!iconEntry) {
+    if (!iconEntry && !info.icon) iconEntry = guessIcon(entries);
+    if (!iconEntry && !info.icon) {
       console.log('  no icon found for', id, '| aapt icons:', (info._icons || []).join(', '));
       console.log('  res sample:', entries.filter(e => /launcher|mipmap|icon/i.test(e)).slice(0, 40).join(' '));
     }
-    if (iconEntry) {
+    if (iconEntry && !info.icon) {
       const buf = execFileSync('unzip', ['-p', tmp, iconEntry], { maxBuffer: 16 * 1024 * 1024 });
       if (buf.length > 100) {
         const ext = path.extname(iconEntry).toLowerCase() || '.png';
-        fs.mkdirSync(path.join(ROOT, 'icons'), { recursive: true });
-        for (const old of fs.readdirSync(path.join(ROOT, 'icons'))) if (old.startsWith(id + '.')) fs.unlinkSync(path.join(ROOT, 'icons', old));
-        fs.writeFileSync(path.join(ROOT, 'icons', id + ext), buf);
+        saveIcon(id, ext, buf);
         info.icon = `icons/${id}${ext}`;
       }
     }
