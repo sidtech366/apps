@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T04:51:12.742Z",
+  "generatedAt": "2026-12-09T05:00:30.388Z",
   "apps": [
     {
       "id": "ab",
@@ -72,21 +72,21 @@
       "name": "Sid Apps",
       "apkLabel": "Sid Apps",
       "repo": "sidtech366/apps",
-      "version": "1.0.3",
-      "apkVersion": "1.0.3",
-      "tag": "sidapps-v1.0.3",
+      "version": "1.0.4",
+      "apkVersion": "1.0.4",
+      "tag": "sidapps-v1.0.4",
       "fileName": "SidApps.apk",
-      "size": 474419,
+      "size": 1679443,
       "downloads": 0,
-      "downloadUrl": "https://github.com/sidtech366/apps/releases/download/sidapps-v1.0.3/SidApps.apk",
-      "releaseUrl": "https://github.com/sidtech366/apps/releases/tag/sidapps-v1.0.3",
-      "updatedAt": "2026-12-09T04:50:58Z",
-      "whatsNew": "Sid Apps — SidTech के सभी ऐप्स एक जगह।\n- एक टैप में ऐप डाउनलोड और इंस्टॉल\n- इंस्टॉल हो चुके ऐप के लिए \"Open\" और नए version के लिए \"Update\" बटन\n- नीचे खींचकर (pull) रिफ्रेश",
+      "downloadUrl": "https://github.com/sidtech366/apps/releases/download/sidapps-v1.0.4/SidApps.apk",
+      "releaseUrl": "https://github.com/sidtech366/apps/releases/tag/sidapps-v1.0.4",
+      "updatedAt": "2026-12-09T05:00:15Z",
+      "whatsNew": "Sid Apps — SidTech के सभी ऐप्स एक जगह।\n- नया: शेयर बटन से ऐप की APK फ़ाइल सीधे WhatsApp/Bluetooth आदि पर भेजें\n- एक टैप में ऐप डाउनलोड और इंस्टॉल\n- इंस्टॉल हो चुके ऐप के लिए \"Open\" और नए version के लिए \"Update\" बटन",
       "package": "com.sidtech366.sidapps",
       "minSdk": 21,
       "minAndroid": "5.0 and up",
       "icon": "icons/sidapps.svg",
-      "assetId": 853771954,
+      "assetId": 853798212,
       "inspected": 3
     },
     {
