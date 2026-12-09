@@ -32,12 +32,15 @@ jobs:
           gradle-version: '8.11.1'
 
       - name: Check signing secret
+        id: sign
         env:
           KEYSTORE_PASSWORD: ${{ secrets.SIDAPPS_KEYSTORE_PASSWORD }}
         run: |
           if [ -z "$KEYSTORE_PASSWORD" ]; then
-            echo "::error::Repo Settings → Secrets and variables → Actions में SIDAPPS_KEYSTORE_PASSWORD secret जोड़ें"
-            exit 1
+            echo "::warning::SIDAPPS_KEYSTORE_PASSWORD secret नहीं है — APK बनेगा पर Release नहीं होगा"
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Build signed APK
@@ -49,6 +52,7 @@ jobs:
         run: gradle --no-daemon assembleRelease
 
       - name: Publish GitHub release
+        if: steps.sign.outputs.ok == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -60,6 +64,7 @@ jobs:
             --notes-file android/RELEASE_NOTES.md
 
       - name: Add to the store now
+        if: steps.sign.outputs.ok == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh workflow run sync-apps.yml --repo "$GITHUB_REPOSITORY" --ref main
