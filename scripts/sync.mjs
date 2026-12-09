@@ -47,9 +47,10 @@ async function releasesOf(repo) {
 }
 
 const slug = s => String(s || '').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
-const NOISE = new Set(['release', 'debug', 'signed', 'unsigned', 'universal', 'arm64', 'v8a', 'armeabi', 'v7a', 'x86', '64', 'aligned', 'prod', 'production', 'final', 'latest', 'apk']);
+const NOISE = new Set(['release', 'debug', 'signed', 'unsigned', 'universal', 'arm', 'arm64', 'armv7', 'armv7a', 'armv8', 'armv8a', 'arm64v8a', 'v8a', 'armeabi', 'armeabiv7a', 'v7a', 'x86', 'x8664', '64', 'aligned', 'prod', 'production', 'final', 'latest', 'apk']);
 const GENERIC = new Set(['', 'app', 'android', 'build', 'output', 'main', 'mobile']);
-const ARCH = /(arm64|armeabi|x86)/i;
+const ARCH = /(arm64|armeabi|armv\d|x86)/i;
+const INSPECT_VERSION = 2;
 
 function keyFromFile(file) {
   let b = file.replace(/\.apk$/i, '');
@@ -164,11 +165,16 @@ async function inspectApk(url, id) {
       const sdk = out.match(/^(?:minSdkVersion|sdkVersion):'(\d+)'/m);
       if (sdk) info.minSdk = Number(sdk[1]);
       const icons = [...out.matchAll(/application-icon-(\d+):'([^']+)'/g)].sort((a, b) => Number(b[1]) - Number(a[1]));
+      info._icons = icons.map(m => m[1] + '=' + m[2]);
       const png = icons.find(m => /\.(png|webp)$/i.test(m[2]));
       if (png && entries.includes(png[2])) iconEntry = png[2];
       else if (icons.length) iconEntry = guessIcon(entries, path.basename(icons[0][2]).replace(/\.\w+$/, ''));
     }
     if (!iconEntry) iconEntry = guessIcon(entries);
+    if (!iconEntry) {
+      console.log('  no icon found for', id, '| aapt icons:', (info._icons || []).join(', '));
+      console.log('  res sample:', entries.filter(e => /launcher|mipmap|icon/i.test(e)).slice(0, 40).join(' '));
+    }
     if (iconEntry) {
       const buf = execFileSync('unzip', ['-p', tmp, iconEntry], { maxBuffer: 16 * 1024 * 1024 });
       if (buf.length > 100) {
@@ -179,6 +185,7 @@ async function inspectApk(url, id) {
         info.icon = `icons/${id}${ext}`;
       }
     }
+    delete info._icons;
     return info;
   } catch (e) {
     console.warn('inspect failed', id, e.message);
@@ -219,7 +226,7 @@ for (const g of groups.values()) {
 
   let meta = {};
   const iconOk = old.icon && fs.existsSync(path.join(ROOT, old.icon));
-  if (old.assetId === asset.id && (iconOk || old.inspected)) {
+  if (old.assetId === asset.id && (iconOk || old.inspected === INSPECT_VERSION)) {
     meta = { label: old.apkLabel, package: old.package, versionName: old.apkVersion, minSdk: old.minSdk, icon: iconOk ? old.icon : undefined };
   } else if (asset.size <= MAX_APK_INSPECT) {
     console.log('inspecting', g.id, asset.name);
@@ -251,7 +258,7 @@ for (const g of groups.values()) {
     minAndroid: meta.minSdk ? (ANDROID[meta.minSdk] ? ANDROID[meta.minSdk] + ' and up' : 'API ' + meta.minSdk + '+') : undefined,
     icon: meta.icon,
     assetId: asset.id,
-    inspected: true
+    inspected: INSPECT_VERSION
   }));
 }
 apps.sort((a, b) => a.id.localeCompare(b.id));
