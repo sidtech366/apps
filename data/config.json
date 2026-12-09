@@ -39,6 +39,12 @@
     },
     "sidpay": {
       "category": "Finance"
+    },
+    "sidapps": {
+      "category": "Tools",
+      "featured": true,
+      "short": "SidTech के सभी ऐप्स एक जगह — एक टैप में इंस्टॉल और अपडेट",
+      "order": 100
     }
   },
   "external": []
