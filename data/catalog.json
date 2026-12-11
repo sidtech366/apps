@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T00:37:08.716Z",
+  "generatedAt": "2026-12-11T15:47:53.593Z",
   "apps": [
     {
       "id": "ab",
@@ -33,7 +33,7 @@
       "tag": "app-v1.11",
       "fileName": "AstroVikass.apk",
       "size": 692915,
-      "downloads": 28,
+      "downloads": 29,
       "downloadUrl": "https://github.com/sidtech366/jyotishi/releases/download/app-v1.11/AstroVikass.apk",
       "releaseUrl": "https://github.com/sidtech366/jyotishi/releases/tag/app-v1.11",
       "updatedAt": "2026-12-05T08:08:05Z",
