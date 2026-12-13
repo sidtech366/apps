@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T00:29:40.144Z",
+  "generatedAt": "2026-12-13T13:48:25.657Z",
   "apps": [
     {
       "id": "ab",
@@ -11,7 +11,7 @@
       "tag": "latest",
       "fileName": "AutomationSuite.apk",
       "size": 3809822,
-      "downloads": 2,
+      "downloads": 3,
       "downloadUrl": "https://github.com/sidtech366/ab/releases/download/latest/AutomationSuite.apk",
       "releaseUrl": "https://github.com/sidtech366/ab/releases/tag/latest",
       "updatedAt": "2026-12-12T14:03:30Z",
