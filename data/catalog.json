@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T22:21:13.681Z",
+  "generatedAt": "2026-12-15T16:13:06.759Z",
   "apps": [
     {
       "id": "ab",
@@ -33,7 +33,7 @@
       "tag": "app-v1.12",
       "fileName": "AstroVikass.apk",
       "size": 693075,
-      "downloads": 32,
+      "downloads": 33,
       "downloadUrl": "https://github.com/sidtech366/jyotishi/releases/download/app-v1.12/AstroVikass.apk",
       "releaseUrl": "https://github.com/sidtech366/jyotishi/releases/tag/app-v1.12",
       "updatedAt": "2026-12-14T08:08:03Z",
@@ -55,7 +55,7 @@
       "tag": "app-v1.12",
       "fileName": "AstroVikassAdmin.apk",
       "size": 692618,
-      "downloads": 9,
+      "downloads": 10,
       "downloadUrl": "https://github.com/sidtech366/jyotishi/releases/download/app-v1.12/AstroVikassAdmin.apk",
       "releaseUrl": "https://github.com/sidtech366/jyotishi/releases/tag/app-v1.12",
       "updatedAt": "2026-12-14T08:08:02Z",
