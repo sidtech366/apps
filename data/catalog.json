@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T14:35:28.734Z",
+  "generatedAt": "2026-12-18T08:42:39.116Z",
   "apps": [
     {
       "id": "ab",
@@ -33,7 +33,7 @@
       "tag": "app-v1.12",
       "fileName": "AstroVikass.apk",
       "size": 693075,
-      "downloads": 33,
+      "downloads": 35,
       "downloadUrl": "https://github.com/sidtech366/jyotishi/releases/download/app-v1.12/AstroVikass.apk",
       "releaseUrl": "https://github.com/sidtech366/jyotishi/releases/tag/app-v1.12",
       "updatedAt": "2026-12-14T08:08:03Z",
@@ -115,21 +115,21 @@
       "name": "SidPay Verifier",
       "apkLabel": "SidPay Verifier",
       "repo": "sidtech366/Sidpay",
-      "version": "1.0.2",
-      "apkVersion": "1.0.2",
-      "tag": "verifier-v1.2",
+      "version": "1.0.4",
+      "apkVersion": "1.0.4",
+      "tag": "verifier-v1.4",
       "fileName": "SidPay-Verifier.apk",
-      "size": 22328,
-      "downloads": 7,
-      "downloadUrl": "https://github.com/sidtech366/Sidpay/releases/download/verifier-v1.2/SidPay-Verifier.apk",
-      "releaseUrl": "https://github.com/sidtech366/Sidpay/releases/tag/verifier-v1.2",
-      "updatedAt": "2026-11-24T02:46:07Z",
+      "size": 23772,
+      "downloads": 10,
+      "downloadUrl": "https://github.com/sidtech366/Sidpay/releases/download/verifier-v1.4/SidPay-Verifier.apk",
+      "releaseUrl": "https://github.com/sidtech366/Sidpay/releases/tag/verifier-v1.4",
+      "updatedAt": "2026-12-18T02:20:52Z",
       "whatsNew": "Android app that confirms PhonePe Business payments for SidPay.\nDownload **SidPay-Verifier.apk** below and install it on the phone that has PhonePe Business.",
       "package": "com.sidtech366.verifier",
       "minSdk": 26,
       "minAndroid": "8.0 and up",
       "icon": "icons/sidpay.svg",
-      "assetId": 785434422,
+      "assetId": 898936941,
       "inspected": 3
     }
   ]
