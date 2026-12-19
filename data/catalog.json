@@ -1,26 +1,26 @@
 {
-  "generatedAt": "2026-12-19T15:49:57.410Z",
+  "generatedAt": "2026-12-19T19:45:06.960Z",
   "apps": [
     {
       "id": "ab",
       "name": "Automation Suite",
       "apkLabel": "Automation Suite",
       "repo": "sidtech366/ab",
-      "version": "1.0.21",
-      "apkVersion": "1.0.21",
+      "version": "1.0.22",
+      "apkVersion": "1.0.22",
       "tag": "latest",
       "fileName": "AutomationSuite.apk",
-      "size": 3820842,
+      "size": 3821410,
       "downloads": 2,
       "downloadUrl": "https://github.com/sidtech366/ab/releases/download/latest/AutomationSuite.apk",
       "releaseUrl": "https://github.com/sidtech366/ab/releases/tag/latest",
-      "updatedAt": "2026-12-19T13:58:40Z",
-      "whatsNew": "Auto-built from 492da44bb7a42bf66d623f4bbe77f983b0141978",
+      "updatedAt": "2026-12-19T17:21:53Z",
+      "whatsNew": "Auto-built from b9348fa45406a4cb5b4c4df661d73687af347860",
       "package": "com.sidtech.automationsuite",
       "minSdk": 24,
       "minAndroid": "7.0 and up",
       "icon": "icons/ab.svg",
-      "assetId": 906198317,
+      "assetId": 906940228,
       "inspected": 3
     },
     {
