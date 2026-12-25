@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T08:54:24.823Z",
+  "generatedAt": "2026-12-25T16:28:44.051Z",
   "apps": [
     {
       "id": "ab",
@@ -33,7 +33,7 @@
       "tag": "app-v1.13",
       "fileName": "AstroVikass.apk",
       "size": 995910,
-      "downloads": 37,
+      "downloads": 38,
       "downloadUrl": "https://github.com/sidtech366/jyotishi/releases/download/app-v1.13/AstroVikass.apk",
       "releaseUrl": "https://github.com/sidtech366/jyotishi/releases/tag/app-v1.13",
       "updatedAt": "2026-12-25T06:16:13Z",
@@ -55,7 +55,7 @@
       "tag": "app-v1.13",
       "fileName": "AstroVikassAdmin.apk",
       "size": 995443,
-      "downloads": 11,
+      "downloads": 13,
       "downloadUrl": "https://github.com/sidtech366/jyotishi/releases/download/app-v1.13/AstroVikassAdmin.apk",
       "releaseUrl": "https://github.com/sidtech366/jyotishi/releases/tag/app-v1.13",
       "updatedAt": "2026-12-25T06:16:14Z",
@@ -120,7 +120,7 @@
       "tag": "verifier-v1.4",
       "fileName": "SidPay-Verifier.apk",
       "size": 23772,
-      "downloads": 12,
+      "downloads": 13,
       "downloadUrl": "https://github.com/sidtech366/Sidpay/releases/download/verifier-v1.4/SidPay-Verifier.apk",
       "releaseUrl": "https://github.com/sidtech366/Sidpay/releases/tag/verifier-v1.4",
       "updatedAt": "2026-12-18T02:20:52Z",
